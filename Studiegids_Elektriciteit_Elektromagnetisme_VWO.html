@@ -3,14 +3,14 @@
 <title>Studiewijzer Natuurkunde vwo · Elektrische systemen &amp; Elektromagnetisme (D1 + D2)</title>
 <style>:root{--bg:#f7f7f5;--card:#ffffff;--ink:#1c2430;--muted:#5b6574;--line:#dcdfe4;--acc:#1d4ed8;--acc-soft:#e8efff;
 --ess:#b91c1c;--bel:#b45309;--ext:#4b5563;--onz:#7c2d12;--ok:#15803d;--bad:#b91c1c;--theory:#f4f6fa;--ex:#f0f7f1;--pit:#fff5f0;--prac:#f7f3ff;--lab:#eef6fb;
---fs:17px;--rad:10px}
+--fs:17px;--rad:12px;--measure:76ch}
 @media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e6e9ee;--muted:#a3adbb;--line:#2e3743;--acc:#7aa2ff;--acc-soft:#1f2b44;
 --ess:#f87171;--bel:#fbbf24;--ext:#cbd5e1;--onz:#fdba74;--ok:#4ade80;--bad:#f87171;--theory:#1d242e;--ex:#18261d;--pit:#2b1d17;--prac:#221d30;--lab:#162430}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.68 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-x:hidden;letter-spacing:.005em} p,li{max-width:var(--measure)} .topic p,.topic li{line-height:1.72} .fmain{font-variant-numeric:tabular-nums}
 a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#fff;padding:.5em 1em;z-index:99}.skip:focus{left:0}
 header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.8rem;padding:.5rem 1rem}
 header.top .short{display:none}
@@ -141,7 +141,7 @@ footer{color:var(--muted);font-size:.85rem;padding:2rem 1.5rem;border-top:1px so
  header.top .long{display:none} header.top .short{display:inline}
  .fdl{grid-template-columns:1fr}
 }
-@media print{nav.side,header.top,.prog,.lab-ui,.quiz{display:none}.layout{display:block}}
+@media print{nav.side,header.top,.prog,.lab-ui,.quiz,#cq-reset,#fk-mode{display:none!important}.layout{display:block;max-width:none}.topic,.parblock{break-inside:avoid;border-color:#aaa;box-shadow:none}body{background:#fff;color:#111;font-size:11pt}a{color:#111;text-decoration:underline}}
 </style></head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
@@ -181,16 +181,17 @@ footer{color:var(--muted);font-size:.85rem;padding:2rem 1.5rem;border-top:1px so
 <ol class="route">
 <li><strong>Werk per paragraaf de gids door</strong> (In het kort → Theorie + diagrammen → Interactief lab → Formulekaart → Uitgewerkt voorbeeld → Veelgemaakte fouten → Zelftoets) en zet daarna je status op “Beheerst”.</li>
 <li><strong>Oefen met de Foton-opgaven</strong> uit de tabel onder elke paragraaf en gebruik de <a href="#schemas">beslisschema’s</a> voor Kirchhoff, handregels en formulekeuze.</li>
-<li><strong>Stamp de formules</strong> met de <a href="#formules">formulekaart (oefenstand)</a> en maak de <a href="#zelftoets">centrale zelftoets</a> (alle 35+ vragen door elkaar, met filter op fout gemaakte vragen).</li>
+<li><strong>Stamp de formules</strong> met de <a href="#formules">formulekaart (oefenstand)</a> en maak de <a href="#zelftoets">centrale zelftoets</a> (alle 31 huidige vragen door elkaar, met filter op fout gemaakte vragen).</li>
 <li><strong>Maak de diagnostische oefentoets</strong> onderaan (<a href="#oefentoets">50 punten, 100 minuten</a>) met Binas 7e editie en rekenmachine, kijk jezelf na met het correctievoorschrift en vul je scores in.</li>
 </ol>
-<p class="lab-intro">Je voortgang (status, zelftoetsen, oefentoetsscores) wordt lokaal in je browser bewaard (localStorage). Maak af en toe een back-up via <strong>Exporteer voortgang</strong>.</p>
+<p class="lab-intro">Je voortgang (status, zelftoetsen, oefentoetsscores) wordt lokaal in je browser bewaard (localStorage). Maak af en toe een back-up via <strong>Exporteer voortgang</strong>.</p><p class="lab-intro"><strong>Officiële CE-bron:</strong> <a href="https://www.examenblad.nl/2027/vwo/vakken/exacte-vakken/natuurkunde-vwo" target="_blank" rel="noopener">Examenblad · Natuurkunde vwo 2027</a>. De syllabus is een CE-bron en legt niet zelfstandig de inhoud van jouw schoolexamen vast.</p>
 </div>
 
 <div class="topic">
-<h3>Toetsgegevens (vwo 5 + vwo 6 gecombineerd als 1 toets)</h3>
+<h3>Toetsgegevens: twee afzonderlijke SE-momenten</h3>
 <div class="tablewrap"><table><tbody>
-<tr><th>PTA-toetsen</th><td><strong>vwo 5 SE 502</strong> (periode 2, toetsweek, 100 min, weging 10%, herkansbaar) + <strong>vwo 6 SE 901</strong> (periode 2, les, 40 min, weging 5%, niet herkansbaar) · OSG De Meergronden</td></tr>
+<tr><th>VWO 5 · SE 502</th><td>Periode 2 · toetsweek · 100 minuten · weging 10% · herkansbaar · OSG De Meergronden.</td></tr>
+<tr><th>VWO 6 · SE 901</th><td>Periode 2 · les · 40 minuten · weging 5% · niet herkansbaar · OSG De Meergronden.</td></tr>
 <tr><th>Stof (Foton VWO)</th><td><strong>H4 Elektrische Schakelingen (4.1–4.8)</strong> + <strong>H9 Elektromagnetisme (9.1–9.7)</strong></td></tr>
 <tr><th>Syllabus CE 2027</th><td><strong>Domein A</strong> (vaardigheden) · <strong>Subdomein D1</strong> (Elektrische systemen) · <strong>Subdomein D2</strong> (Elektrische en magnetische velden)</td></tr>
 <tr><th>Hulpmiddelen</th><td>Binas 7e editie, grafische/wetenschappelijke rekenmachine, geodriehoek</td></tr>
@@ -202,7 +203,7 @@ footer{color:var(--muted);font-size:.85rem;padding:2rem 1.5rem;border-top:1px so
 <tr><td>v5: H10 Elektromagnetisme (502)<br>v6: H12 Elektromagnetisme (901)</td><td><strong>H9 Elektromagnetisme</strong> (9.1–9.7)</td><td>D2.1, D2.2, D2.3, D2.4, D2.5</td><td><span class="lab lab-e">ESSENTIEEL</span></td></tr>
 <tr><td>Domein A (vaardigheden)</td><td>Formules omschrijven, eenheden, significantie, grafieken, redeneren</td><td>A12–A15</td><td><span class="lab lab-e">ESSENTIEEL</span></td></tr>
 </tbody></table></div>
-<div class="callout"><strong>Let op de hoofdstuknummers:</strong> In het PTA van vwo 5 en vwo 6 staan andere hoofdstuknummers (H5/H10 en H6/H12 uit een oudere methode/indeling). In <strong>Foton VWO</strong> zijn dit precies <strong>Hoofdstuk 4</strong> en <strong>Hoofdstuk 9</strong>. Alle onderwerpen uit D1 en D2 van de syllabus worden hier volledig en op één toetsniveau behandeld.</div>
+<div class="callout"><strong>Let op de hoofdstuknummers:</strong> In het PTA van vwo 5 en vwo 6 staan andere hoofdstuknummers (H5/H10 en H6/H12 uit een oudere methode/indeling). In <strong>Foton VWO</strong> zijn dit precies <strong>Hoofdstuk 4</strong> en <strong>Hoofdstuk 9</strong>. Deze gids behandelt de onderwerpen die in de gekoppelde PTA-onderdelen en D1/D2 relevant zijn. De CE-syllabus beschrijft de CE-specificaties; de precieze SE-afbakening volgt uit het actuele PTA van de school. Beschouw deze gids niet als vervanging van die brondocumenten.</div>
 </div>
 
 <div class="topic" id="voortgang"><h3>Jouw voortgang</h3>
@@ -692,7 +693,7 @@ footer{color:var(--muted);font-size:.85rem;padding:2rem 1.5rem;border-top:1px so
 <text x="20" y="184" class="t-s" font-size="11" fill="var(--muted)">Diode / LED (1 richting)</text>
 </g>
 </svg><figcaption>Gedrag van bijzondere componenten: NTC (T↑ ⇒ R↓), PTC (T↑ ⇒ R↑), LDR (licht↑ ⇒ R↓) en diode/LED (geleidt alleen in doorlaatrichting boven de drempelspanning).</figcaption></figure></div>
-<div class="blk lab" id="sensor-lab"><h4>Interactief: Sensorschakeling-simulator (NTC / LDR spanningsdeler)</h4><p class="lab-intro">Kies NTC of LDR, verander de temperatuur of lichtsterkte en zie hoe R_sensor, I, U_sensor en U_R direct veranderen.</p><div class="lab-ui"></div></div><details class="blk example"><summary><span class="exlab">Uitgewerkt voorbeeld</span> Voorschakelweerstand voor een LED berekenen <span class="niv">standaard</span></summary>
+<div class="blk lab" id="sensor-lab"><h4>Interactief: Sensorschakeling-simulator (NTC / LDR spanningsdeler)</h4><p class="lab-intro">De NTC- en LDR-relaties zijn vereenvoudigde voorbeeldmodellen om trends te onderzoeken. Ze zijn geen universele materiaalkarakteristieken; echte waarden hangen af van het component en de omstandigheden.</p><p class="lab-intro">Kies NTC of LDR, verander de temperatuur of lichtsterkte en zie hoe R_sensor, I, U_sensor en U_R direct veranderen.</p><div class="lab-ui"></div></div><details class="blk example"><summary><span class="exlab">Uitgewerkt voorbeeld</span> Voorschakelweerstand voor een LED berekenen <span class="niv">standaard</span></summary>
 <p class="own">Stapsgewijze uitwerking volgens de 10-stappenmethode.</p>
 <ol class="steps"><li><span class="st">Gegeven</span><div>Een groene LED (U_LED = 2,2 V bij I = 20 mA) wordt aangesloten op een 9,0 V-batterij met een voorschakelweerstand R_v in serie.</div></li><li><span class="st">Gevraagd</span><div>De benodigde weerstand R_v.</div></li><li><span class="st">Natuurkundige redenering</span><div>In serie is de stroom door R_v en LED gelijk (20 mA) en verdeelt de spanning zich: U_bron = U_LED + U_Rv.</div></li><li><span class="st">Formule kiezen</span><div><span class="mw"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>U</mi></mrow><mrow><mtext>Rv</mtext></mrow></msub><mo>=</mo><msub><mrow><mi>U</mi></mrow><mrow><mtext>bron</mtext></mrow></msub><mo>−</mo><msub><mrow><mi>U</mi></mrow><mrow><mtext>LED</mtext></mrow></msub></math></span> en <span class="mw"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mi>v</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>U</mi></mrow><mrow><mtext>Rv</mtext></mrow></msub></mrow><mrow><mi>I</mi></mrow></mfrac></math></span></div></li><li><span class="st">Formule omschrijven</span><div>Al in de goede vorm.</div></li><li><span class="st">Waarden invullen</span><div><span class="mw"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>U</mi></mrow><mrow><mtext>Rv</mtext></mrow></msub><mo>=</mo><mn>9,0</mn><mo>−</mo><mn>2,2</mn><mo>=</mo><mn>6,8</mn><mtext> V</mtext></math></span>; I = 0,020 A.</div></li><li><span class="st">Berekenen</span><div><span class="mw"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mi>v</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>6,8</mn></mrow><mrow><mn>0,020</mn></mrow></mfrac><mo>=</mo><mn>340</mn><mtext> Ω</mtext></math></span></div></li><li><span class="st">Eenheden controleren</span><div>V / A = Ω ✔</div></li><li><span class="st">Antwoord</span><div>R_v = 3,4·10² Ω (2 significante cijfers).</div></li><li><span class="st">Controle: is het logisch?</span><div>Zonder R_v zou er 9,0 V over de LED staan en brandt deze direct door ✔.</div></li></ol></details><div class="blk pit"><h4>Veelgemaakte fouten</h4><ul><li><strong>Bij een NTC-spanningsdeler direct concluderen dat U_NTC stijgt als T stijgt.</strong><br><span>Zo voorkom je het: Loop altijd de 4 redeneerstappen langs: T↑ → R_NTC↓ → R_tot↓ → I↑ → U_R↑ → U_NTC↓!</span></li><li><strong>De drempelspanning van een LED vergeten af te trekken van U_bron.</strong><br><span>Zo voorkom je het: Over de voorschakelweerstand staat U_bron − U_LED, niet de hele U_bron.</span></li></ul></div>
 <div class="blk quiz" data-quiz="q-48"><h4>Zelftoets</h4><div class="qbody"></div></div>
@@ -1194,7 +1195,7 @@ footer{color:var(--muted);font-size:.85rem;padding:2rem 1.5rem;border-top:1px so
 <option value="all">alle vragen</option>
 <option value="H4">H4 Elektrische Schakelingen</option>
 <option value="H9">H9 Elektromagnetisme</option>
-<option value="rekenen">alleen rekenvragen</option>
+<option value="rekenen">alleen rekenvragen</option><option value="meerkeuze">alleen meerkeuzevragen</option><option value="basis">niveau: basis</option><option value="standaard">niveau: standaard VWO</option><option value="uitdagend">niveau: uitdagend</option>
 <option value="open">nog niet beantwoord</option>
 <option value="fout">eerder fout beantwoord</option>
 </select></label><button type="button" class="btn" id="cq-reset">Zelftoetsantwoorden wissen…</button></div>
@@ -1290,6 +1291,12 @@ footer{color:var(--muted);font-size:.85rem;padding:2rem 1.5rem;border-top:1px so
 window.QUIZ = {"q-41": [{"t": "mc", "q": "In een koperdraad loopt een stroom I van links naar rechts. In welke richting bewegen de vrije elektronen?", "o": ["van links naar rechts", "van rechts naar links", "ze staan stil", "wisselend heen en weer"], "a": 1, "x": "Elektronen zijn negatief geladen en bewegen tegengesteld aan de afgesproken stroomrichting (+ → −).", "f": "Stroomrichting en elektronenrichting gelijkstellen.", "r": "Theorie 4.1"}, {"t": "num", "q": "Door een lamp loopt 2,0 minuten lang een constante stroom van 0,45 A. Bereken de verplaatste lading Q (in C).", "a": 54.0, "tol": 0.02, "u": "C", "x": "Q = I·t = 0,45 × 120 = 54 C.", "f": "Minuten niet omrekenen naar seconden.", "r": "Formulekaart 4.1"}, {"t": "mc", "q": "Hoe sluit je een ampèremeter aan om de stroom door een lampje te meten?", "o": ["parallel over het lampje", "in serie met het lampje", "parallel over de batterij", "maakt niet uit"], "a": 1, "x": "Een ampèremeter heeft R ≈ 0 Ω en moet in serie staan; parallel geeft kortsluiting.", "f": "Ampèremeter en voltmeter verwisselen.", "r": "Figuur 4.1"}], "q-42": [{"t": "mc", "q": "Wat is 1 volt (V) in andere eenheden?", "o": ["1 C/s", "1 J/s", "1 J/C", "1 N/C"], "a": 2, "x": "Uit U = ΔE / Q volgt 1 V = 1 J/C.", "f": "J/C en J/s (watt) verwisselen.", "r": "Formulekaart 4.2"}, {"t": "num", "q": "Een lading van 25 C doorloopt een motor met een spanning van 12 V. Hoeveel elektrische energie (in J) wordt er omgezet?", "a": 300.0, "tol": 0.02, "u": "J", "x": "ΔE = Q·U = 25 × 12 = 300 J.", "f": "Delen in plaats van vermenigvuldigen.", "r": "Formulekaart 4.2"}], "q-43": [{"t": "num", "q": "Over een weerstand staat 9,0 V en er loopt een stroom van 150 mA. Bereken de weerstand R (in Ω).", "a": 60.0, "tol": 0.02, "u": "Ω", "x": "R = U/I = 9,0 / 0,150 = 60 Ω.", "f": "mA niet omrekenen naar A.", "r": "Formulekaart 4.3"}, {"t": "mc", "q": "Hoe bepaal je de weerstand van een niet-ohms gloeilampje bij U = 6,0 V uit een (I,U)-diagram?", "o": ["de steilheid van de raaklijn bij 6,0 V", "gewoon U / I aflezen bij U = 6,0 V", "de oppervlakte onder de grafiek", "een gloeilamp heeft geen weerstand"], "a": 1, "x": "Ook bij niet-ohmse componenten is de definitie van weerstand R = U / I in dat punt, niet de raaklijn.", "f": "Raaklijn gebruiken voor R.", "r": "Theorie 4.3"}], "q-44": [{"t": "num", "q": "Twee weerstanden van 30 Ω en 60 Ω staan parallel. Bereken de vervangingsweerstand R_tot (in Ω).", "a": 20.0, "tol": 0.02, "u": "Ω", "x": "1/R_tot = 1/30 + 1/60 = 3/60 → R_tot = 20 Ω.", "f": "Vergeten om te keren (0,05 invullen).", "r": "Formulekaart 4.4–4.5"}, {"t": "mc", "q": "Twee weerstanden R₁ = 100 Ω en R₂ = 300 Ω staan in serie op 12 V. Hoe groot is de spanning over R₂?", "o": ["3,0 V", "4,0 V", "6,0 V", "9,0 V"], "a": 3, "x": "Spanningsdeling: U₂ = (300 / 400) × 12 = 9,0 V.", "f": "Kleinste weerstand de grootste spanning geven.", "r": "Theorie 4.5"}, {"t": "mc", "q": "In een parallelschakeling wordt een extra weerstand parallel bijgeschakeld. Wat gebeurt er met R_tot en I_tot?", "o": ["R_tot stijgt, I_tot daalt", "R_tot daalt, I_tot stijgt", "beide blijven gelijk", "R_tot daalt, I_tot daalt"], "a": 1, "x": "Een extra parallelle tak geeft een extra pad voor stroom: R_tot wordt kleiner en de bronstroom I_tot wordt groter.", "f": "Denken dat meer weerstanden altijd meer totale weerstand geeft.", "r": "Theorie 4.4"}], "q-46": [{"t": "mc", "q": "Een koperdraad wordt vervangen door een koperdraad die 2× zo lang is én een 2× zo grote diameter heeft. De weerstand wordt…", "o": ["gelijk", "2× zo groot", "2× zo klein", "4× zo klein"], "a": 2, "x": "l 2× zo groot (×2), d 2× zo groot → A 4× zo groot (÷4). Netto: 2/4 = ½×.", "f": "Diameter lineair met A laten schalen.", "r": "Figuur 4.6"}, {"t": "num", "q": "Bereken de weerstand (in Ω) van een constantaandraad (ρ = 0,45·10⁻⁶ Ωm) van 2,0 m lang met een dwarsdoorsnede van 0,50 mm².", "a": 1.8, "tol": 0.03, "u": "Ω", "x": "R = 0,45·10⁻⁶ × 2,0 / (0,50·10⁻⁶) = 1,8 Ω.", "f": "mm² omrekenen als 10⁻³ m² i.p.v. 10⁻⁶ m².", "r": "Formulekaart 4.6"}], "q-47": [{"t": "num", "q": "Een oven van 2300 W staat 1,5 uur aan. Hoeveel kWh verbruikt de oven?", "a": 3.45, "tol": 0.02, "u": "kWh", "x": "E = 2,300 kW × 1,5 h = 3,45 kWh.", "f": "W niet omrekenen naar kW.", "r": "Formulekaart 4.7"}, {"t": "mc", "q": "Door een beschadigd snoer raken de fase- en nuldraad elkaar (kortsluiting). Welke beveiliging schakelt de stroom uit?", "o": ["de aardlekschakelaar", "de zekering (installatieautomaat)", "de kWh-meter", "de spanningsdeler"], "a": 1, "x": "Bij kortsluiting tussen fase en nul blijft I_heen = I_terug (geen lek naar aarde), maar I wordt veel groter dan 16 A → zekering.", "f": "Zekering en aardlekschakelaar verwarren.", "r": "Figuur 4.7"}, {"t": "mc", "q": "De spanning waarmee elektriciteit door een hoogspanningskabel (met vaste weerstand R) wordt getransporteerd wordt 5× zo hoog bij gelijk vermogen. Het warmteverlies in de kabel wordt…", "o": ["5× zo klein", "25× zo klein", "5× zo groot", "gelijk"], "a": 1, "x": "U 5× zo hoog → I 5× zo klein → P_verlies = I²R wordt 5² = 25× zo klein.", "f": "U²/R gebruiken voor kabelverlies.", "r": "Voorbeeld 4.7"}], "q-48": [{"t": "mc", "q": "Een LDR staat in serie met een vaste weerstand R op een 5,0 V-bron. Het wordt lichter. Wat gebeurt er met U_R (de spanning over de vaste weerstand)?", "o": ["U_R daalt", "U_R blijft gelijk", "U_R stijgt", "U_R wordt nul"], "a": 2, "x": "Meer licht → R_LDR daalt → R_tot daalt → I stijgt → U_R = I·R stijgt.", "f": "Denken dat R_LDR stijgt bij meer licht.", "r": "Theorie 4.8"}, {"t": "num", "q": "Een rode LED (U_LED = 1,8 V; I = 20 mA) staat in serie met een voorschakelweerstand op 5,0 V. Bereken de benodigde weerstand (in Ω).", "a": 160.0, "tol": 0.02, "u": "Ω", "x": "U_R = 5,0 − 1,8 = 3,2 V → R = 3,2 / 0,020 = 160 Ω.", "f": "5,0 V delen door 0,020 A.", "r": "Voorbeeld 4.8"}], "q-91": [{"t": "mc", "q": "De afstand tussen twee puntladingen wordt 3× zo groot. De elektrische kracht tussen hen wordt…", "o": ["3× zo klein", "6× zo klein", "9× zo klein", "3× zo groot"], "a": 2, "x": "Wet van Coulomb: F ∝ 1/r², dus 3² = 9× zo klein.", "f": "r niet kwadrateren.", "r": "Formulekaart 9.1"}, {"t": "num", "q": "Bereken de elektrische kracht (in N) tussen q = +2,0 μC en Q = −4,0 μC op een afstand van 0,20 m (f = 8,988·10⁹).", "a": 1.8, "tol": 0.03, "u": "N", "x": "F = 8,988·10⁹ × 2,0·10⁻⁶ × 4,0·10⁻⁶ / 0,20² = 1,80 N.", "f": "r niet kwadrateren of μC fout omrekenen.", "r": "Formulekaart 9.1"}], "q-92": [{"t": "mc", "q": "Een homogeen elektrisch veld wijst verticaal omlaag. In welke richting werkt de elektrische kracht op een elektron in dit veld?", "o": ["omlaag", "omhoog", "naar rechts", "er werkt geen kracht"], "a": 1, "x": "Een elektron is negatief geladen, dus F_el wijst tegengesteld aan E: omhoog.", "f": "Vergeten dat q < 0 voor een elektron.", "r": "Theorie 9.2"}, {"t": "num", "q": "Tussen twee platen op 2,5 cm afstand staat een spanning van 600 V. Bereken de elektrische veldsterkte E (in V/m).", "a": 24000.0, "tol": 0.02, "u": "V/m", "x": "E = U/d = 600 / 0,025 = 2,4·10⁴ V/m.", "f": "cm niet omrekenen naar m.", "r": "Formulekaart 9.2"}], "q-93": [{"t": "mc", "q": "Een proton (q = +e) en een α-deeltje (q = +2e) worden vanuit stilstand over dezelfde spanning U = 10 kV versneld. Welke uitspraak is juist?", "o": ["beide krijgen 10 keV", "het α-deeltje krijgt 20 keV", "het proton krijgt 20 keV", "beide krijgen dezelfde snelheid"], "a": 1, "x": "ΔE_k = q·U: bij q = 2e en U = 10 kV is ΔE_k = 20 keV.", "f": "Lading 2e vergeten.", "r": "Theorie 9.3"}, {"t": "num", "q": "Reken een kinetische energie van 5,0 keV om naar joule (gebruik wetenschappelijke notatie, bijv. 8.0e-16).", "a": 8.01e-16, "tol": 0.02, "u": "J", "x": "5,0·10³ × 1,602·10⁻¹⁹ = 8,01·10⁻¹⁶ J.", "f": "keV (×10³) vergeten.", "r": "Formulekaart 9.3"}], "q-94": [{"t": "mc", "q": "Door een rechte verticale draad loopt een stroom omhoog (uit het papier naar je toe: ⊙). In welke richting lopen de magnetische veldlijnen?", "o": ["met de klok mee (rechtsom)", "tegen de klok in (linksom)", "radiaal naar buiten", "recht omhoog"], "a": 1, "x": "Rechterhandregel 1: duim naar je toe (⊙) → gekromde vingers wijzen tegen de klok in.", "f": "Linkerhand gebruiken.", "r": "Figuur 9.4"}, {"t": "mc", "q": "Welk type pool ligt magnetisch gezien bij de geografische noordpool van de aarde?", "o": ["een magnetische noordpool", "een magnetische zuidpool", "er is geen pool", "dat wisselt per dag"], "a": 1, "x": "De noordpool van een kompasnaald wordt aangetrokken door de magnetische zuidpool in het geografische noorden.", "f": "Geografisch en magnetisch noorden gelijkstellen.", "r": "Theorie 9.4"}], "q-96": [{"t": "mc", "q": "Een horizontale stroomdraad (I naar rechts) bevindt zich in een homogeen magneetveld B dat het papier in wijst (⊗). In welke richting werkt de lorentzkracht?", "o": ["omhoog", "omlaag", "naar links", "het papier uit"], "a": 0, "x": "Linkerhandregel (FBI): wijsvinger B papier in (⊗), middelvinger I naar rechts → duim F_L wijst omhoog.", "f": "Rechterhand gebruiken of vingers verwisselen.", "r": "Figuur 9.6"}, {"t": "mc", "q": "Een elektron schiet naar rechts een magneetveld B (⊗, papier in) binnen. In welke richting buigt het af?", "o": ["omhoog", "omlaag", "het gaat rechtdoor", "het remt af"], "a": 1, "x": "Elektron naar rechts ⇒ stroomrichting I naar links! Linkerhandregel (B = ⊗, I = links) ⇒ F_L wijst omlaag.", "f": "Stroomrichting niet omkeren voor een elektron.", "r": "Theorie 9.6"}, {"t": "num", "q": "Een draad van 15 cm lang met I = 4,0 A staat loodrecht op een magneetveld B = 0,20 T. Bereken de lorentzkracht (in N).", "a": 0.12, "tol": 0.02, "u": "N", "x": "F_L = B·I·l = 0,20 × 4,0 × 0,15 = 0,12 N.", "f": "cm niet omrekenen naar m.", "r": "Formulekaart 9.6"}], "q-97": [{"t": "mc", "q": "In een dynamo varieert de magnetische flux als Φ(t) = Φ_max cos(2πft). Op welk moment is |U_ind| maximaal?", "o": ["wanneer Φ maximaal is", "wanneer Φ = 0 is", "altijd constant", "wanneer f = 0"], "a": 1, "x": "U_ind = −N·dΦ/dt: bij Φ = 0 is de helling van de (Φ,t)-grafiek het steilst, dus |U_ind| is maximaal!", "f": "Denken dat grote flux grote inductiespanning betekent.", "r": "Figuur 9.7"}, {"t": "num", "q": "Door een spoel met N = 200 windingen verandert de flux in 0,050 s gelijkmatig van 0 naar 3,0·10⁻⁴ Wb. Bereken U_ind (in V).", "a": 1.2, "tol": 0.02, "u": "V", "x": "U_ind = N·ΔΦ/Δt = 200 × 3,0·10⁻⁴ / 0,050 = 1,2 V.", "f": "Aantal windingen N vergeten.", "r": "Formulekaart 9.7"}, {"t": "mc", "q": "Je duwt de noordpool van een staafmagneet in een gesloten spoel. Welke magnetische pool wekt de inductiestroom op aan de ingang van de spoel?", "o": ["een zuidpool (aantrekking)", "een noordpool (afstoting)", "geen pool", "afhankelijk van de snelheid een N- of Z-pool"], "a": 1, "x": "Wet van Lenz: de inductiestroom werkt de oorzaak (nadering van de N-pool) tegen door zelf een N-pool te maken (afstoting).", "f": "Vergeten dat Lenz altijd tegenwerkt.", "r": "Figuur 9.7"}]};
 window.TOPICS = [{"id": "h4-stroom", "t": "4.1 Elektrische stroom & schakelschema’s", "h": "H4"}, {"id": "h4-spanning", "t": "4.2 Elektrische spanning & energie", "h": "H4"}, {"id": "h4-ohm", "t": "4.3 Weerstand, geleidbaarheid & wet van Ohm", "h": "H4"}, {"id": "h4-schakelingen", "t": "4.4–4.5 Serie, parallel, gemengd & Kirchhoff", "h": "H4"}, {"id": "h4-rho", "t": "4.6 Soortelijke weerstand", "h": "H4"}, {"id": "h4-vermogen", "t": "4.7 Elektrisch vermogen, energie & huisinstallatie", "h": "H4"}, {"id": "h4-comp", "t": "4.8 Bijzondere componenten (diode, LED, NTC, PTC, LDR)", "h": "H4"}, {"id": "h9-coulomb", "t": "9.1 Elektrische lading & wet van Coulomb", "h": "H9"}, {"id": "h9-eveld", "t": "9.2 Elektrisch veld & veldlijnen", "h": "H9"}, {"id": "h9-versneller", "t": "9.3 Spanning, energie & deeltjesversnellers", "h": "H9"}, {"id": "h9-magneet", "t": "9.4–9.5 Magnetisme & elektromagneten", "h": "H9"}, {"id": "h9-lorentz", "t": "9.6 Lorentzkracht & cirkelbanen", "h": "H9"}, {"id": "h9-inductie", "t": "9.7 Magnetische flux, inductie & wet van Lenz", "h": "H9"}, {"id": "fx", "t": "Formuleomgeving", "h": "Formules"}];
 window.FORMULAS = [{"h": "H4 · 4.3", "name": "Wet van Ohm: U = I·R", "mml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>U</mi><mo>=</mo><mi>I</mi><mo>·</mo><mi>R</mi></math>", "vars": [{"k": "U", "sym": "U", "d": "spanning", "u": "V", "ex": "12"}, {"k": "I", "sym": "I", "d": "stroomsterkte", "u": "A", "ex": "0,25"}, {"k": "R", "sym": "R", "d": "weerstand", "u": "Ω", "ex": "48"}], "solve": {"U": "V.I*V.R", "I": "V.U/V.R", "R": "V.U/V.I"}, "rew": {"U": "U = I · R", "I": "I = U / R", "R": "R = U / I"}}, {"h": "H4 · 4.6", "name": "Soortelijke weerstand: R = ρ·l/A", "mml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mo>·</mo><mi>l</mi></mrow><mrow><mi>A</mi></mrow></mfrac></math>", "vars": [{"k": "R", "sym": "R", "d": "weerstand", "u": "Ω", "ex": "0,34"}, {"k": "rho", "sym": "ρ", "d": "soortelijke weerstand", "u": "Ωm", "ex": "17e-9"}, {"k": "l", "sym": "l", "d": "lengte", "u": "m", "ex": "20"}, {"k": "A", "sym": "A", "d": "dwarsdoorsnede", "u": "m²", "ex": "1,0e-6"}], "solve": {"R": "V.rho*V.l/V.A", "rho": "V.R*V.A/V.l", "l": "V.R*V.A/V.rho", "A": "V.rho*V.l/V.R"}, "rew": {"R": "R = ρ·l / A", "rho": "ρ = R·A / l", "l": "l = R·A / ρ", "A": "A = ρ·l / R"}}, {"h": "H4 · 4.7", "name": "Elektrisch vermogen: P = U·I", "mml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>P</mi><mo>=</mo><mi>U</mi><mo>·</mo><mi>I</mi></math>", "vars": [{"k": "P", "sym": "P", "d": "vermogen", "u": "W", "ex": "2300"}, {"k": "U", "sym": "U", "d": "spanning", "u": "V", "ex": "230"}, {"k": "I", "sym": "I", "d": "stroomsterkte", "u": "A", "ex": "10"}], "solve": {"P": "V.U*V.I", "U": "V.P/V.I", "I": "V.P/V.U"}, "rew": {"P": "P = U · I", "U": "U = P / I", "I": "I = P / U"}}, {"h": "H9 · 9.1", "name": "Wet van Coulomb: F_el = f·q·Q/r²", "mml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mrow><mi>F</mi></mrow><mrow><mtext>el</mtext></mrow></msub><mo>=</mo><mi>f</mi><mfrac><mrow><mi>q</mi><mi>Q</mi></mrow><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>", "vars": [{"k": "F", "sym": "F_el", "d": "elektrische kracht", "u": "N", "ex": "1,8"}, {"k": "q", "sym": "q", "d": "lading 1", "u": "C", "ex": "2,0e-6"}, {"k": "Q", "sym": "Q", "d": "lading 2", "u": "C", "ex": "4,0e-6"}, {"k": "r", "sym": "r", "d": "afstand", "u": "m", "ex": "0,20"}], "solve": {"F": "C.f*V.q*V.Q/(V.r*V.r)", "q": "V.F*V.r*V.r/(C.f*V.Q)", "Q": "V.F*V.r*V.r/(C.f*V.q)", "r": "Math.sqrt(C.f*V.q*V.Q/V.F)"}, "rew": {"F": "F_el = f·q·Q / r²", "q": "q = F_el·r² / (f·Q)", "Q": "Q = F_el·r² / (f·q)", "r": "r = √(f·q·Q / F_el)"}}, {"h": "H9 · 9.3", "name": "Versnellen in E-veld: ½mv² = q·U", "mml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mi>q</mi><mo>·</mo><mi>U</mi></math>", "vars": [{"k": "v", "sym": "v", "d": "eindsnelheid", "u": "m/s", "ex": "4,0e7"}, {"k": "m", "sym": "m", "d": "massa deeltje", "u": "kg", "ex": "9,109e-31"}, {"k": "q", "sym": "q", "d": "lading deeltje", "u": "C", "ex": "1,602e-19"}, {"k": "U", "sym": "U", "d": "versnelspanning", "u": "V", "ex": "4500"}], "solve": {"v": "Math.sqrt(2*V.q*V.U/V.m)", "U": "0.5*V.m*V.v*V.v/V.q", "m": "2*V.q*V.U/(V.v*V.v)", "q": "0.5*V.m*V.v*V.v/V.U"}, "rew": {"v": "v = √(2·q·U / m)", "U": "U = ½·m·v² / q", "m": "m = 2·q·U / v²", "q": "q = ½·m·v² / U"}}, {"h": "H9 · 9.6", "name": "Cirkelbaan in B-veld: r = m·v/(B·q)", "mml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mrow><mi>B</mi><mi>q</mi></mrow></mfrac></math>", "vars": [{"k": "r", "sym": "r", "d": "baanstraal", "u": "m", "ex": "0,042"}, {"k": "m", "sym": "m", "d": "massa", "u": "kg", "ex": "1,673e-27"}, {"k": "v", "sym": "v", "d": "snelheid", "u": "m/s", "ex": "2,0e6"}, {"k": "B", "sym": "B", "d": "magneetveld", "u": "T", "ex": "0,50"}, {"k": "q", "sym": "q", "d": "lading", "u": "C", "ex": "1,602e-19"}], "solve": {"r": "V.m*V.v/(V.B*V.q)", "B": "V.m*V.v/(V.r*V.q)", "v": "V.r*V.B*V.q/V.m", "m": "V.r*V.B*V.q/V.v", "q": "V.m*V.v/(V.r*V.B)"}, "rew": {"r": "r = m·v / (B·q)", "B": "B = m·v / (r·q)", "v": "v = r·B·q / m", "m": "m = r·B·q / v", "q": "q = m·v / (r·B)"}}, {"h": "H9 · 9.7", "name": "Inductiespanning (gemiddeld): U_ind = N·ΔΦ/Δt", "mml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mrow><mi>U</mi></mrow><mrow><mtext>ind</mtext></mrow></msub><mo>=</mo><mi>N</mi><mfrac><mrow><mo>Δ</mo><mi>Φ</mi></mrow><mrow><mo>Δ</mo><mi>t</mi></mrow></mfrac></math>", "vars": [{"k": "U", "sym": "U_ind", "d": "inductiespanning", "u": "V", "ex": "1,2"}, {"k": "N", "sym": "N", "d": "aantal windingen", "u": "–", "ex": "200"}, {"k": "dPhi", "sym": "ΔΦ", "d": "fluxverandering", "u": "Wb", "ex": "3,0e-4"}, {"k": "dt", "sym": "Δt", "d": "tijdsduur", "u": "s", "ex": "0,050"}], "solve": {"U": "V.N*V.dPhi/V.dt", "N": "V.U*V.dt/V.dPhi", "dPhi": "V.U*V.dt/V.N", "dt": "V.N*V.dPhi/V.U"}, "rew": {"U": "U_ind = N·ΔΦ / Δt", "N": "N = U_ind·Δt / ΔΦ", "dPhi": "ΔΦ = U_ind·Δt / N", "dt": "Δt = N·ΔΦ / U_ind"}}];
+window.FORMULAS[3].solve={F:"C.f*Math.abs(V.q*V.Q)/(V.r*V.r)",q:"V.F*V.r*V.r/(C.f*Math.abs(V.Q))",Q:"V.F*V.r*V.r/(C.f*Math.abs(V.q))",r:"Math.sqrt(C.f*Math.abs(V.q*V.Q)/V.F)"};
+window.FORMULAS[3].rew={F:"F_el = f·|qQ| / r²",q:"|q| = F_el·r² / (f·|Q|)",Q:"|Q| = F_el·r² / (f·|q|)",r:"r = √(f·|qQ| / F_el)"};
+window.FORMULAS[4].solve={v:"Math.sqrt(2*Math.abs(V.q)*V.U/V.m)",U:"0.5*V.m*V.v*V.v/Math.abs(V.q)",m:"2*Math.abs(V.q)*V.U/(V.v*V.v)",q:"0.5*V.m*V.v*V.v/V.U"};
+window.FORMULAS[4].rew={v:"v = √(2·|q|·U / m)",U:"U = ½·m·v² / |q|",m:"m = 2·|q|·U / v²",q:"|q| = ½·m·v² / U"};
+window.FORMULAS[5].solve={r:"V.m*V.v/(V.B*Math.abs(V.q))",B:"V.m*V.v/(V.r*Math.abs(V.q))",v:"V.r*V.B*Math.abs(V.q)/V.m",m:"V.r*V.B*Math.abs(V.q)/V.v",q:"V.m*V.v/(V.r*V.B)"};
+window.FORMULAS[5].rew={r:"r = m·v / (B·|q|)",B:"B = m·v / (r·|q|)",v:"v = r·B·|q| / m",m:"m = r·B·|q| / v",q:"|q| = m·v / (r·B)"};
 window.SCHEMAS = {"schakeling": [{"k": "Alles achter elkaar (1 kring)", "t": "<strong>Serieschakeling:</strong> I is overal gelijk. R_tot = R₁ + R₂ + … De spanning verdeelt zich naar verhouding van R: U₁ = (R₁/R_tot)·U_bron."}, {"k": "Vertakkingen tussen 2 punten", "t": "<strong>Parallelschakeling:</strong> U is over elke tak gelijk aan U_bron. 1/R_tot = 1/R₁ + 1/R₂ + … (R_tot is altijd kleiner dan de kleinste R). De stroom verdeelt zich: I_tot = I₁ + I₂ + …"}, {"k": "Gemengde schakeling", "t": "<strong>Van binnen naar buiten werken:</strong> 1) Vervang parallelblokjes door R_v. 2) Bereken R_tot. 3) Bereken I_tot = U_bron / R_tot. 4) Bereken U over elk seriedeel en werk terug naar de losse takken."}, {"k": "Sensorschakeling (NTC/LDR)", "t": "<strong>4-stappenredenering:</strong> 1) Verandering T/licht → R_sensor ↑ of ↓. 2) R_tot ↑ of ↓ → I ↓ of ↑. 3) U_vast = I·R_vast ↓ of ↑. 4) U_sensor = U_bron − U_vast ↑ of ↓."}], "handregel": [{"k": "Magneetveld rond een rechte stroomdraad", "t": "<strong>Rechterhandregel 1:</strong> Duim van je RECHTERhand in de stroomrichting I (+ → −). Je gekromde vingers geven de cirkelvormige B-veldlijnen aan."}, {"k": "Polen van een spoel / elektromagneet", "t": "<strong>Rechterhandregel 2:</strong> Krom de vingers van je RECHTERhand mee met de stroom I door de windingen. Je duim wijst naar de Noordpool (N) van de spoel."}, {"k": "Lorentzkracht op een stroomdraad", "t": "<strong>Linkerhandregel (FBI):</strong> Linkerhand met 3 vingers loodrecht: Wijsvinger = B (N→Z), Middelvinger = I (+→−) ⇒ Duim = F_L!"}, {"k": "Lorentzkracht op een bewegend deeltje", "t": "<strong>Linkerhandregel (FBI) + LET OP TEKEN!</strong> Positief deeltje (proton/α): middelvinger I = richting v. <strong>Negatief deeltje (elektron):</strong> middelvinger I = <strong>TEGEN v in!</strong> Duim = F_L."}, {"k": "Richting van inductiestroom in een spoel", "t": "<strong>Wet van Lenz + RHR 2:</strong> 1) Neemt flux toe of af? 2) De spoel werkt dit tegen (maakt een afstotende pool bij naderen, of aantrekkende pool bij weggaan). 3) Bepaal met Rechterhandregel 2 de stroomrichting I_ind."}], "formule": [{"k": "Warmteverlies in een kabel", "t": "Gebruik altijd <strong>P_verlies = I² · R_kabel</strong> (met I = P_totaal / U_transport). Nooit U_bron²/R_kabel!"}, {"k": "Deeltje versnellen over spanning U", "t": "Gebruik energiebehoud: <strong>½mv² = q·U</strong> (met q in C, U in V, m in kg). Of in eV: ΔE_k(eV) = (q/e)·U."}, {"k": "Deeltje buigt af in een homogeen B-veld", "t": "Stel <strong>F_L = F_mpz</strong>: B·q·v = m·v²/r ⇒ <strong>r = m·v / (B·q)</strong>."}, {"k": "Veranderende flux / dynamo / (Φ,t)-grafiek", "t": "Gebruik <strong>Φ = B_⊥·A</strong> en <strong>U_ind = −N · dΦ/dt</strong> (helling van (Φ,t)-grafiek, of U_max = 2πfNBA voor een dynamo)."}]};
 
 (function(){
@@ -1333,7 +1340,8 @@ function renderProgress(){
   const ov = document.getElementById('overview');
   if(ov){
     const qtot = Object.values(window.QUIZ).reduce((a,b)=>a+b.length,0);
-    const qok = Object.values(ST.quiz).filter(x=>x && x.ok).length;
+    const validKeys=new Set(Object.entries(window.QUIZ).flatMap(([qid,arr])=>arr.map((_,i)=>qid+':'+i)));
+    const qok=Object.entries(ST.quiz).filter(([k,v])=>validKeys.has(k)&&v&&v.ok).length;
     ov.innerHTML = `<div class="dash">
       <div class="card"><strong>Onderwerpen beheerst</strong><br><span style="font-size:1.5rem;font-weight:700;color:var(--ok)">${done} / ${topics.length}</span> (${pct}%) · ${busy} bezig</div>
       <div class="card"><strong>Zelftoetsvragen goed</strong><br><span style="font-size:1.5rem;font-weight:700;color:var(--acc)">${qok} / ${qtot}</span></div>
@@ -1353,9 +1361,10 @@ const ioTxt = document.getElementById('io-text'), ioMsg = document.getElementByI
 document.getElementById('btn-export')?.addEventListener('click', ()=>{ ioTxt.value = JSON.stringify(ST); ioMsg.textContent = 'Voortgang geëxporteerd. Kopieer deze tekst en bewaar hem veilig.'; });
 document.getElementById('btn-import')?.addEventListener('click', ()=>{
   try {
-    const parsed = JSON.parse(ioTxt.value);
-    ST = Object.assign({prog:{},quiz:{},scores:{}}, parsed);
-    save(); location.reload();
+    const parsed=JSON.parse(ioTxt.value);
+    if(!validateProgress(parsed))throw new Error('Ongeldige structuur');
+    ST={prog:{},quiz:{},scores:{},...parsed};
+    save();location.reload();
   } catch(e){ ioMsg.textContent = 'Ongeldige back-up-tekst.'; }
 });
 document.getElementById('btn-reset')?.addEventListener('click', ()=>{
@@ -1367,7 +1376,19 @@ document.getElementById('btn-reset')?.addEventListener('click', ()=>{
 // ==============================================================================
 // QUIZ ENGINE (Per-topic + Central Quiz)
 // ==============================================================================
-function parseNum(s){ return parseFloat(String(s).trim().replace(',','.').replace(/\s+/g,'').replace(/[×x]10\^?/i,'e')); }
+function parseNum(s){
+ const raw=String(s??'').trim().replace(/\s+/g,'').replace(/,/g,'.').replace(/[×x]10\^?/i,'e');
+ if(!raw||!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw))return NaN;
+ const n=Number(raw);return Number.isFinite(n)?n:NaN;
+}
+function validateProgress(data){
+ if(!data||typeof data!=='object'||Array.isArray(data))return false;
+ for(const k of ['prog','quiz','scores'])if(data[k]!==undefined&&(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k])))return false;
+ if(data.prog&&Object.values(data.prog).some(v=>![0,1,2].includes(v)))return false;
+ if(data.quiz&&Object.values(data.quiz).some(v=>!v||typeof v!=='object'||typeof v.ok!=='boolean'))return false;
+ if(data.scores&&Object.values(data.scores).some(v=>typeof v!=='string'&&typeof v!=='number'))return false;
+ return true;
+}
 
 function buildQuizItem(qid, idx, q, container, onUpdate){
   const key = qid+':'+idx;
@@ -1434,6 +1455,7 @@ document.querySelectorAll('.blk.quiz').forEach(box=>{
 });
 
 const cqFilter = document.getElementById('cq-filter'), cqList = document.getElementById('cq-list'), cqScore = document.getElementById('cq-score');
+const QUIZ_LEVELS={"q-41":["basis","standaard","basis"],"q-42":["basis","standaard"],"q-43":["standaard","standaard"],"q-44":["standaard","standaard","standaard"],"q-46":["standaard","uitdagend"],"q-47":["standaard","standaard","uitdagend"],"q-48":["standaard","standaard"],"q-91":["standaard","uitdagend"],"q-92":["standaard","standaard"],"q-93":["uitdagend","standaard"],"q-94":["standaard","standaard"],"q-96":["standaard","uitdagend","standaard"],"q-97":["standaard","uitdagend","uitdagend"]};
 function renderCentralQuiz(){
   if(!cqList) return;
   const f = cqFilter.value;
@@ -1447,8 +1469,10 @@ function renderCentralQuiz(){
       if(st && st.ok) good++;
       if(f==='H4' && ch!=='H4') return;
       if(f==='H9' && ch!=='H9') return;
-      if(f==='rekenen' && q.t!=='num') return;
-      if(f==='open' && st) return;
+      if(f==='rekenen'&&q.t!=='num')return;
+      if(f==='meerkeuze'&&q.t!=='mc')return;
+      if(['basis','standaard','uitdagend'].includes(f)&&(QUIZ_LEVELS[qid]?.[i]||'standaard')!==f)return;
+      if(f==='open'&&st)return;
       if(f==='fout' && (!st || st.ok)) return;
       shown++;
       buildQuizItem(qid, i, q, cqList, null);
@@ -1485,6 +1509,21 @@ document.querySelectorAll('.schema').forEach(el=>{
 // ==============================================================================
 // INTERACTIEVE FORMULEOMGEVING + FORMULEKAART OEFENSTAND
 // ==============================================================================
+function safeEvaluate(source,V,C){
+ const tokens=String(source).match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[A-Za-z_$][\w$]*|[()+\-*/.]/gi)||[];
+ const compact=String(source).replace(/\s+/g,'');if(tokens.join('')!==compact)throw new Error('Ongeldige formule.');
+ let p=0;const peek=()=>tokens[p],take=()=>tokens[p++];
+ function primary(){const t=take();if(t===undefined)throw new Error('Onvolledige formule.');
+  if(t==='('){const n=expr();if(take()!==')')throw new Error('Haakjes kloppen niet.');return n;}
+  if(t==='+')return primary();if(t==='-')return-primary();if(/^\d/.test(t)||/^\./.test(t))return Number(t);
+  if(t==='Math'){if(take()!=='.')throw new Error('Onbekende functie.');const name=take();if(name==='PI')return Math.PI;if(take()!=='(')throw new Error('Functieargument ontbreekt.');const arg=expr();if(take()!==')')throw new Error('Haakje ontbreekt.');const fs={sqrt:Math.sqrt,abs:Math.abs,sin:Math.sin,cos:Math.cos,asin:Math.asin,acos:Math.acos};if(!fs[name])throw new Error('Functie niet toegestaan.');return fs[name](arg);}
+  if(t==='V'||t==='C'){if(take()!=='.')throw new Error('Variabele mist eigenschap.');const k=take(),o=t==='V'?V:C;if(!Object.prototype.hasOwnProperty.call(o,k))throw new Error('Onbekende variabele: '+k);return o[k];}
+  throw new Error('Onbekend symbool: '+t);
+ }
+ function term(){let n=primary();while(peek()==='*'||peek()==='/'){const op=take(),b=primary();if(op==='/'&&b===0)throw new Error('Delen door nul.');n=op==='*'?n*b:n/b;}return n;}
+ function expr(){let n=term();while(peek()==='+'||peek()==='-'){const op=take(),b=term();n=op==='+'?n+b:n-b;}return n;}
+ const n=expr();if(p!==tokens.length||!Number.isFinite(n))throw new Error('Geen geldige eindige uitkomst.');return n;
+}
 const fkBtn = document.getElementById('fk-mode');
 if(fkBtn){
   fkBtn.addEventListener('click', ()=>{
@@ -1521,9 +1560,8 @@ if(fxLab && window.FORMULAS){
       fxLab.querySelectorAll('input[data-in]').forEach(inp=>{ const n=parseNum(inp.value); if(isNaN(n)) ok=false; V[inp.dataset.in]=n; });
       const resEl = document.getElementById('fx-res');
       if(!ok){ resEl.textContent='Vul geldige getallen in.'; return; }
-      const val = Function('V','C','return '+f.solve[targetK])(V, C);
-      const tv = f.vars.find(v=>v.k===targetK);
-      resEl.textContent = `${tv.sym} = ${Number(val).toPrecision(4).replace('.',',')} ${tv.u}`;
+      try{const val=safeEvaluate(f.solve[targetK],V,C);const tv=f.vars.find(v=>v.k===targetK);resEl.textContent=`${tv.sym} = ${Number(val).toPrecision(4).replace('.',',')} ${tv.u}`;}
+      catch(err){resEl.textContent='Controleer invoer: '+err.message;}
     };
     document.getElementById('fx-calc').addEventListener('click', calc);
     calc();
@@ -1589,13 +1627,14 @@ function fmt(n, d=2){ if(!isFinite(n)) return '—'; if(Math.abs(n)>=1e4 || (Mat
   const el = document.querySelector('#sensor-lab .lab-ui'); if(!el) return;
   el.innerHTML = `<div class="ctrl">
     <label><span>Type sensor</span><select id="sl-t"><option value="ntc">NTC (temperatuur)</option><option value="ldr">LDR (lichtsterkte)</option></select></label>
-    <label><span id="sl-lbl">Temperatuur (°C): <b id="sl-x-v">25</b></span><input type="range" id="sl-x" min="0" max="100" step="1" value="25"></label>
+    <label><span id="sl-lbl">Temperatuur (°C)</span><b id="sl-x-v">25</b><input type="range" id="sl-x" min="0" max="100" step="1" value="25"></label>
     <label><span>Vaste weerstand R (kΩ): <b id="sl-r-v">2,0</b></span><input type="range" id="sl-r" min="0.5" max="10" step="0.5" value="2"></label>
   </div><div class="out" id="sl-out"></div>`;
   function upd(){
     const t = el.querySelector('#sl-t').value, x = +el.querySelector('#sl-x').value, R = +el.querySelector('#sl-r').value * 1000, U = 10;
-    el.querySelector('#sl-lbl').innerHTML = (t==='ntc' ? 'Temperatuur (°C): ' : 'Lichtintensiteit (%): ') + `<b id="sl-x-v">${x}</b>`;
-    el.querySelector('#sl-r-v').textContent = fmt(R/1000,1);
+    el.querySelector('#sl-lbl').textContent=t==='ntc'?'Temperatuur (°C)':'Lichtintensiteit (%)';
+    el.querySelector('#sl-x-v').textContent=x;
+    el.querySelector('#sl-r-v').textContent=fmt(R/1000,1);
     const Rs = t==='ntc' ? 10000*Math.exp(-0.04*x) : 20000/(1+0.3*x);
     const I = U/(Rs+R), Us = I*Rs, Ur = I*R;
     el.querySelector('#sl-out').innerHTML = `<div>R_sensor = <b>${fmt(Rs/1000)} kΩ</b></div><div>Stroom I = <b>${fmt(I*1000)} mA</b></div><div>U_sensor = <b>${fmt(Us)} V</b> (daalt als ${t==='ntc'?'T':'licht'}↑)</div><div>U_R = <b>${fmt(Ur)} V</b> (stijgt als ${t==='ntc'?'T':'licht'}↑)</div>`;
@@ -1659,13 +1698,16 @@ function fmt(n, d=2){ if(!isFinite(n)) return '—'; if(Math.abs(n)>=1e4 || (Mat
     const rpx = Math.max(18, Math.min(72, Math.log10(r*1e5+1)*18));
     const cy = p[2] > 0 ? 150 - rpx : 30 + rpx;
     const startY = p[2] > 0 ? 150 : 30;
+    const motionPath = p[2] > 0 ? 'M 120 150 A '+rpx+' '+rpx+' 0 0 0 '+(120+rpx)+' '+cy : 'M 120 30 A '+rpx+' '+rpx+' 0 0 1 '+(120+rpx)+' '+cy;
     const col = p[2] > 0 ? '#dc2626' : '#2563eb';
     let crosses = '';
     for(let x=140;x<480;x+=55) for(let y=30;y<170;y+=45) crosses += `<text x="${x}" y="${y}" fill="#2563eb" opacity="0.35" font-size="13">⊗</text>`;
     svg.innerHTML = `<rect x="120" y="10" width="370" height="160" rx="8" fill="var(--theory)" stroke="var(--line)"/>${crosses}
       <line x1="20" y1="${startY}" x2="120" y2="${startY}" stroke="${col}" stroke-width="2.5"/>
       <circle cx="120" cy="${cy}" r="${rpx}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="5 3"/>
-      <circle cx="120" cy="${startY}" r="6" fill="${col}"/>
+      <circle cx="120" cy="${startY}" r="6" fill="${col}"><animateMotion dur="2.6s" repeatCount="indefinite" path="${motionPath}"/></circle>
+      <line x1="120" y1="${startY}" x2="120" y2="${p[2]>0?startY-32:startY+32}" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="132" y="${p[2]>0?startY-22:startY+42}" class="t-s" fill="#dc2626">F_L</text>
       <text x="16" y="${startY-10}" class="t-s" font-size="12" fill="${col}" font-weight="700">v → (${p[0]})</text>
       <text x="130" y="24" class="t-s" font-size="11" fill="var(--muted)">B = ${fmt(B,2)} T (papier in ⊗)</text>`;
   }
