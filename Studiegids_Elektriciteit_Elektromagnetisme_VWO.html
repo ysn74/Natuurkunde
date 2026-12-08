@@ -1709,7 +1709,7 @@ function fmt(n, d=2){ if(!isFinite(n)) return '—'; if(Math.abs(n)>=1e4 || (Mat
     <label><span>Snelheid v (×10⁶ m/s): <b id="lo-v-v">2,0</b></span><input type="range" id="lo-v" min="0.5" max="10" step="0.5" value="2"></label>
     <label><span>Magneetveld B (T, ⊗): <b id="lo-b-v">0,40</b></span><input type="range" id="lo-b" min="0.1" max="2.0" step="0.05" value="0.4"></label>
   </div>
-  <div class="svgwrap"><svg id="lo-svg" viewBox="0 0 500 180" style="max-height:200px"></svg></div>
+  <div class="svgwrap"><svg id="lo-svg" viewBox="0 0 500 180" role="img" aria-label="Lorentzkracht: schematische baan en kracht op een geladen deeltje" style="max-height:200px"></svg></div>
   <div class="out" id="lo-out"></div>`;
   function upd(){
     const p = parts[+el.querySelector('#lo-p').value], v = +el.querySelector('#lo-v').value*1e6, B = +el.querySelector('#lo-b').value;
@@ -1746,7 +1746,7 @@ function fmt(n, d=2){ if(!isFinite(n)) return '—'; if(Math.abs(n)>=1e4 || (Mat
     <label><span>Oppervlak A (cm²): <b id="dy-a-v">25</b></span><input type="range" id="dy-a" min="5" max="100" step="5" value="25"></label>
     <label><span>Frequentie f (Hz): <b id="dy-f-v">25</b></span><input type="range" id="dy-f" min="5" max="100" step="5" value="25"></label>
   </div>
-  <div class="svgwrap"><svg id="dy-svg" viewBox="0 0 520 150" style="max-height:170px"></svg></div>
+  <div class="svgwrap"><svg id="dy-svg" viewBox="0 0 520 150" role="img" aria-label="Grafiek van magnetische flux en inductiespanning als functie van de tijd" style="max-height:170px"></svg></div>
   <div class="out" id="dy-out"></div>`;
   function upd(){
     const N=+el.querySelector('#dy-n').value, B=+el.querySelector('#dy-b').value, A=+el.querySelector('#dy-a').value*1e-4, f=+el.querySelector('#dy-f').value;
