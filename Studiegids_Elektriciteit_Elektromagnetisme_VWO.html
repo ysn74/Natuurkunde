@@ -1679,7 +1679,7 @@ function fmt(n, d=2){ if(!isFinite(n)) return '—'; if(Math.abs(n)>=1e4 || (Mat
     const E=C.f*Q/(r*r), F=E*Math.abs(q), direction=q>0?'met E mee (van Q af)':'tegen E in (naar Q toe)';
     el.querySelector('#ef-out').innerHTML = `<div>Radiale veldsterkte E = <b>${fmt(E)} N/C</b></div><div>Krachtgrootte F_el = <b>${fmt(F)} N</b></div><div>Richting van F_el = <b>${direction}</b></div><div>Bij 2× grotere afstand r: F = <b>${fmt(F/4)} N</b> (÷4)</div>`;
   }
-  el.querySelectorAll('input').forEach(x=>x.addEventListener('input', upd)); upd();
+  el.querySelectorAll('input,select').forEach(x=>x.addEventListener('input', upd)); upd();
 })();
 
 // LAB 5: Deeltjesversneller (H9.3)
