@@ -1194,12 +1194,12 @@ footer{color:var(--muted);font-size:.85rem;padding:2rem 1.5rem;border-top:1px so
 <div class="topic" id="cq"><p>Alle zelftoetsvragen (meerkeuze én rekenvragen) uit H4 en H9 op één plek. Antwoorden worden automatisch gesynchroniseerd en opgeslagen.</p>
 <div class="ctrl"><label><span>Filter vragen</span><select id="cq-filter">
 <option value="all">alle vragen</option>
-<option value="H4">H4 Elektrische Schakelingen</option>
-<option value="H9">H9 Elektromagnetisme</option>
+<option value="H4">H4 Elektrische Schakelingen</option><option value="q-41">§4.1 Stroom</option><option value="q-42">§4.2 Spanning</option><option value="q-43">§4.3 Ohm</option><option value="q-44">§4.4–4.5 Schakelingen</option><option value="q-46">§4.6 Soortelijke weerstand</option><option value="q-47">§4.7 Vermogen</option><option value="q-48">§4.8 Componenten</option>
+<option value="H9">H9 Elektromagnetisme</option><option value="q-91">§9.1 Coulomb</option><option value="q-92">§9.2 Elektrisch veld</option><option value="q-93">§9.3 Versnellers</option><option value="q-94">§9.4–9.5 Magnetisme</option><option value="q-96">§9.6 Lorentzkracht</option><option value="q-97">§9.7 Inductie</option>
 <option value="rekenen">alleen rekenvragen</option><option value="meerkeuze">alleen meerkeuzevragen</option><option value="basis">niveau: basis</option><option value="standaard">niveau: standaard VWO</option><option value="uitdagend">niveau: uitdagend</option>
 <option value="open">nog niet beantwoord</option>
 <option value="fout">eerder fout beantwoord</option>
-</select></label><button type="button" class="btn" id="cq-reset">Zelftoetsantwoorden wissen…</button></div>
+</select></label><button type="button" class="btn" id="cq-random">Willekeurige 10 vragen</button> <button type="button" class="btn" id="cq-reset">Zelftoetsantwoorden wissen…</button></div>
 <p id="cq-score" class="info" aria-live="polite"></p>
 <div id="cq-list"></div></div></section>
 <section class="chapter" id="oefentoets"><h2>Diagnostische oefentoets (50 punten · 100 minuten)</h2>
@@ -1482,6 +1482,14 @@ document.querySelectorAll('.blk.quiz').forEach(box=>{
 
 const cqFilter = document.getElementById('cq-filter'), cqList = document.getElementById('cq-list'), cqScore = document.getElementById('cq-score');
 const QUIZ_LEVELS={"q-41":["basis","standaard","basis"],"q-42":["basis","standaard"],"q-43":["standaard","standaard"],"q-44":["standaard","standaard","standaard"],"q-46":["standaard","uitdagend"],"q-47":["standaard","standaard","uitdagend"],"q-48":["standaard","standaard"],"q-91":["standaard","uitdagend"],"q-92":["standaard","standaard"],"q-93":["uitdagend","standaard"],"q-94":["standaard","standaard"],"q-96":["standaard","uitdagend","standaard"],"q-97":["standaard","uitdagend","uitdagend"]};
+let cqRandomKeys=null;
+const cqRandomBtn=document.getElementById('cq-random');
+cqRandomBtn?.addEventListener('click',()=>{
+  const all=Object.entries(window.QUIZ).flatMap(([qid,arr])=>arr.map((_,i)=>qid+':'+i));
+  if(cqRandomKeys){cqRandomKeys=null;cqRandomBtn.textContent='Willekeurige 10 vragen';}
+  else{const pool=all.slice().sort(()=>Math.random()-.5);cqRandomKeys=new Set(pool.slice(0,Math.min(10,pool.length)));cqRandomBtn.textContent='Toon alle vragen';}
+  renderCentralQuiz();
+});
 function renderCentralQuiz(){
   if(!cqList) return;
   const f = cqFilter.value;
@@ -1495,6 +1503,8 @@ function renderCentralQuiz(){
       if(st && st.ok) good++;
       if(f==='H4' && ch!=='H4') return;
       if(f==='H9' && ch!=='H9') return;
+      if(f.startsWith('q-') && qid!==f) return;
+      if(cqRandomKeys && !cqRandomKeys.has(qid+':'+i)) return;
       if(f==='rekenen'&&q.t!=='num')return;
       if(f==='meerkeuze'&&q.t!=='mc')return;
       if(['basis','standaard','uitdagend'].includes(f)&&(q.level||QUIZ_LEVELS[qid]?.[i]||'standaard')!==f)return;
@@ -1506,7 +1516,7 @@ function renderCentralQuiz(){
   });
   cqScore.textContent = `Totaal goed beantwoord: ${good} van ${total} vragen · Nu zichtbaar: ${shown} vragen.`;
 }
-cqFilter?.addEventListener('change', renderCentralQuiz);
+cqFilter?.addEventListener('change',()=>{cqRandomKeys=null;if(cqRandomBtn)cqRandomBtn.textContent='Willekeurige 10 vragen';renderCentralQuiz();});
 document.getElementById('cq-reset')?.addEventListener('click', ()=>{
   if(confirm('Alle zelftoetsantwoorden wissen?')){ ST.quiz = {}; save(); location.reload(); }
 });
